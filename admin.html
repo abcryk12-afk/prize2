@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin — PrizePromo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a class="brand" href="index.html" aria-label="PrizePromo Home">
+            <div class="logo-mark" aria-hidden="true"></div>
+            <div>
+              <div class="brand-name">PrizePromo</div>
+              <div style="font-weight:750; color:rgba(15,23,42,.62); font-size:12px">Admin panel (prototype UI)</div>
+            </div>
+          </a>
+
+          <nav class="nav" aria-label="Primary">
+            <a href="index.html">Competitions</a>
+            <a href="faq.html">FAQ</a>
+            <a href="results.html">Draw Results</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+
+          <div class="header-actions">
+            <a class="btn btn-outline" href="signin.html">Sign In</a>
+            <a class="btn btn-yellow" href="signup.html">Sign Up</a>
+            <button class="icon-btn" id="menuBtn" aria-label="Open menu" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 7H20" stroke="rgba(15,23,42,.88)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 12H20" stroke="rgba(15,23,42,.88)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 17H20" stroke="rgba(15,23,42,.88)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="mobile-nav" id="mobileNav" data-open="false" style="display:none">
+          <div class="card">
+            <a href="index.html">Competitions</a>
+            <a href="faq.html">FAQ</a>
+            <a href="results.html">Draw Results</a>
+            <a href="contact.html">Contact</a>
+            <div class="hr"></div>
+            <a href="signin.html">Sign In</a>
+            <a href="signup.html">Sign Up</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container page">
+      <h1 class="page-title">Admin panel</h1>
+      <p class="page-sub">Manage competitions, approve deposits/withdrawals, and trigger draws with random winner selection.</p>
+
+      <div class="layout">
+        <aside class="card sidebar" aria-label="Admin navigation">
+          <a class="active" href="admin.html">Competitions</a>
+          <a href="#deposits">Deposits</a>
+          <a href="#withdrawals">Withdrawals</a>
+          <a href="#draws">Draws</a>
+        </aside>
+
+        <section style="display:grid; gap:16px">
+          <div class="card panel" aria-label="Create competition">
+            <div class="section-head" style="margin-bottom:0">
+              <div>
+                <h2 style="margin:0">Create competition</h2>
+                <p>Upload mock prize images, set ticket prices and per-user ticket limits.</p>
+              </div>
+              <a class="btn btn-yellow" href="#" data-action="register">Create</a>
+            </div>
+
+            <div class="hr"></div>
+
+            <div class="two-col" style="grid-template-columns:1fr 1fr; margin-top:0">
+              <div class="field">
+                <label>Title</label>
+                <input class="input" placeholder="e.g. Win Smartphone Pro (Mockup)" />
+              </div>
+              <div class="field">
+                <label>Ticket limit per user</label>
+                <input class="input" placeholder="e.g. 50" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label>Ticket price options</label>
+                <input class="input" placeholder="10, 50, 100, 500, 1000" />
+              </div>
+              <div class="field">
+                <label>Draw date</label>
+                <input class="input" placeholder="YYYY-MM-DD" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card panel" aria-label="Manage competitions">
+            <div class="section-head" style="margin-bottom:0">
+              <div>
+                <h2 style="margin:0">Manage competitions</h2>
+                <p>Update status badges, closing time, and prize visuals.</p>
+              </div>
+            </div>
+
+            <div class="hr"></div>
+
+            <table class="table" aria-label="Competitions admin table">
+              <thead>
+                <tr>
+                  <th>Competition</th>
+                  <th>Tickets sold</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Win Smartphone Pro (Mockup)</td>
+                  <td>78%</td>
+                  <td><span class="badge blue"><span class="dot"></span>Draw today</span></td>
+                  <td><a href="#" style="font-weight:850; color:rgba(36,88,214,.96)">Edit</a></td>
+                </tr>
+                <tr>
+                  <td>Win Smartwatch (Mockup)</td>
+                  <td>45%</td>
+                  <td><span class="badge orange"><span class="dot"></span>Draw tomorrow</span></td>
+                  <td><a href="#" style="font-weight:850; color:rgba(36,88,214,.96)">Edit</a></td>
+                </tr>
+                <tr>
+                  <td>Win Gaming Console (Mockup)</td>
+                  <td>92%</td>
+                  <td><span class="badge red"><span class="dot"></span>Closing soon</span></td>
+                  <td><a href="#" style="font-weight:850; color:rgba(36,88,214,.96)">Edit</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card panel" id="deposits" aria-label="Approve deposits">
+            <div class="section-head" style="margin-bottom:0">
+              <div>
+                <h2 style="margin:0">Approve deposits</h2>
+                <p>Manual approval for Easypaisa, JazzCash, and bank transfer.</p>
+              </div>
+            </div>
+
+            <div class="hr"></div>
+
+            <table class="table" aria-label="Deposits table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Use*** 102</td>
+                  <td>Easypaisa</td>
+                  <td>Rs 1000</td>
+                  <td><span class="badge orange"><span class="dot"></span>Pending</span></td>
+                  <td><a href="#" style="font-weight:850; color:rgba(36,88,214,.96)">Approve</a></td>
+                </tr>
+                <tr>
+                  <td>Use*** 245</td>
+                  <td>Bank Transfer</td>
+                  <td>Rs 1500</td>
+                  <td><span class="badge orange"><span class="dot"></span>Pending</span></td>
+                  <td><a href="#" style="font-weight:850; color:rgba(36,88,214,.96)">Approve</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card panel" id="withdrawals" aria-label="Approve withdrawals">
+            <div class="section-head" style="margin-bottom:0">
+              <div>
+                <h2 style="margin:0">Approve withdrawals</h2>
+                <p>Minimum withdrawal is Rs 500. Track status: Pending, Approved, Rejected.</p>
+              </div>
+            </div>
+
+            <div class="hr"></div>
+
+            <table class="table" aria-label="Withdrawals table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Use*** 389</td>
+                  <td>JazzCash</td>
+                  <td>Rs 500</td>
+                  <td><span class="badge orange"><span class="dot"></span>Pending</span></td>
+                  <td>
+                    <a href="#" style="font-weight:850; color:rgba(36,88,214,.96)">Approve</a>
+                    <span style="color:rgba(15,23,42,.34)">/</span>
+                    <a href="#" style="font-weight:850; color:#b42318">Reject</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card panel" id="draws" aria-label="Trigger draws">
+            <div class="section-head" style="margin-bottom:0">
+              <div>
+                <h2 style="margin:0">Trigger draws</h2>
+                <p>Manual draw trigger + automatic random winner selection (backend required).</p>
+              </div>
+              <a class="btn btn-blue" href="#" data-action="register">Run draw</a>
+            </div>
+
+            <div class="hr"></div>
+
+            <div style="display:grid; gap:10px">
+              <div class="input" style="display:flex; justify-content:space-between; align-items:center; gap:10px">
+                <span style="font-weight:900">Random winner selection</span>
+                <span style="color:rgba(15,23,42,.62); font-weight:750">Audit log recommended</span>
+              </div>
+              <div style="color:rgba(15,23,42,.64); font-weight:650; line-height:1.6">
+                For transparency, store the draw seed, timestamp, and ticket pool snapshot. Publish results after verification.
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <div>
+            <div class="brand" style="gap:10px">
+              <div class="logo-mark" aria-hidden="true" style="width:34px; height:34px"></div>
+              <div>
+                <div class="brand-name">PrizePromo</div>
+                <div style="font-weight:750; color:rgba(15,23,42,.62); font-size:12px">Admin panel (prototype)</div>
+              </div>
+            </div>
+            <p style="margin:12px 0 0; color:rgba(15,23,42,.66); font-weight:650; line-height:1.55">
+              This is a prototype UI. Connect admin actions to your backend with role-based access control.
+            </p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <a href="index.html">Competitions</a>
+            <a href="results.html">Draw Results</a>
+            <a href="winners.html">Winners</a>
+          </div>
+          <div>
+            <h4>Help</h4>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <div>
+        <strong id="toast-title">Notice</strong>
+        <p id="toast-message">This is a prototype UI.</p>
+      </div>
+    </div>
+  </body>
+</html>

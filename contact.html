@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact — PrizePromo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a class="brand" href="index.html" aria-label="PrizePromo Home">
+            <div class="logo-mark" aria-hidden="true"></div>
+            <div>
+              <div class="brand-name">PrizePromo</div>
+              <div style="font-weight:750; color:rgba(15,23,42,.62); font-size:12px">Prize-based promotional competitions</div>
+            </div>
+          </a>
+
+          <nav class="nav" aria-label="Primary">
+            <a href="index.html">Competitions</a>
+            <a href="faq.html">FAQ</a>
+            <a href="results.html">Draw Results</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+
+          <div class="header-actions">
+            <a class="btn btn-outline" href="signin.html">Sign In</a>
+            <a class="btn btn-yellow" href="signup.html">Sign Up</a>
+            <button class="icon-btn" id="menuBtn" aria-label="Open menu" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 7H20" stroke="rgba(15,23,42,.88)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 12H20" stroke="rgba(15,23,42,.88)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 17H20" stroke="rgba(15,23,42,.88)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="mobile-nav" id="mobileNav" data-open="false" style="display:none">
+          <div class="card">
+            <a href="index.html">Competitions</a>
+            <a href="faq.html">FAQ</a>
+            <a href="results.html">Draw Results</a>
+            <a href="contact.html">Contact</a>
+            <div class="hr"></div>
+            <a href="signin.html">Sign In</a>
+            <a href="signup.html">Sign Up</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container page">
+      <h1 class="page-title">Contact</h1>
+      <p class="page-sub">Have a question about entries, wallets, or results? Send a message.</p>
+
+      <section class="section" style="padding-top:16px">
+        <div class="two-col">
+          <div class="card panel">
+            <h2 style="margin:0">Send a message</h2>
+            <p style="margin:10px 0 0; color:rgba(15,23,42,.66); font-weight:650; line-height:1.6">
+              This is a prototype form. Connect it to email/helpdesk in your production setup.
+            </p>
+
+            <div class="field">
+              <label>Name</label>
+              <input class="input" placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label>Email or phone</label>
+              <input class="input" placeholder="Email or mobile number" />
+            </div>
+            <div class="field">
+              <label>Message</label>
+              <input class="input" placeholder="How can we help?" />
+            </div>
+
+            <div class="comp-actions" style="margin-top:14px">
+              <a class="btn btn-yellow" href="#" data-action="register">Send</a>
+            </div>
+          </div>
+
+          <aside class="card panel">
+            <h2 style="margin:0">Support</h2>
+            <div style="margin-top:10px; display:grid; gap:10px">
+              <div class="input" style="display:flex; justify-content:space-between; align-items:center; gap:10px">
+                <span style="font-weight:900">Response time</span>
+                <span style="color:rgba(15,23,42,.62); font-weight:750">Within 24 hours</span>
+              </div>
+              <div class="input" style="display:flex; justify-content:space-between; align-items:center; gap:10px">
+                <span style="font-weight:900">Payments</span>
+                <span style="color:rgba(15,23,42,.62); font-weight:750">Easypaisa / JazzCash / Bank</span>
+              </div>
+              <div class="input" style="display:flex; justify-content:space-between; align-items:center; gap:10px">
+                <span style="font-weight:900">Compliance tone</span>
+                <span style="color:rgba(15,23,42,.62); font-weight:750">Not gambling</span>
+              </div>
+            </div>
+
+            <div class="hr"></div>
+
+            <div style="color:rgba(15,23,42,.64); font-weight:650; line-height:1.6">
+              Please do not share passwords or OTP codes. For account issues, use the Sign In page and password reset flow.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <div>
+            <div class="brand" style="gap:10px">
+              <div class="logo-mark" aria-hidden="true" style="width:34px; height:34px"></div>
+              <div>
+                <div class="brand-name">PrizePromo</div>
+                <div style="font-weight:750; color:rgba(15,23,42,.62); font-size:12px">Prize-based promotional competitions</div>
+              </div>
+            </div>
+            <p style="margin:12px 0 0; color:rgba(15,23,42,.66); font-weight:650; line-height:1.55">
+              This is a prototype UI. Add your support email, phone, and office details here.
+            </p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <a href="index.html">Competitions</a>
+            <a href="results.html">Draw Results</a>
+            <a href="winners.html">Winners</a>
+          </div>
+          <div>
+            <h4>Help</h4>
+            <a href="faq.html">FAQ</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <div>
+        <strong id="toast-title">Notice</strong>
+        <p id="toast-message">This is a prototype UI.</p>
+      </div>
+    </div>
+  </body>
+</html>
